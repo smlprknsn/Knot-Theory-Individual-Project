@@ -34,7 +34,16 @@ function arcs = arc(pd)
                             end
                         end
                         if mod(size(loop,2),2) == 0
-                            notfin = 0;
+                            complete = 1;
+                            for p = 1:size(loop,2)
+                                num = sum((loop == loop(p)),2);
+                                if num < 2
+                                    complete = 0;
+                                end
+                            end
+                            if complete
+                                notfin = 0;
+                            end
                         end
                     end
                     arcs{arcnum} = {loop}; %Adds finished loop (arc) to arcs cell
@@ -134,7 +143,7 @@ L11n455101 = [11 21 29 4 8 9 12 23 32 24 5 16 25 18 26 19 28;2 3 4 7 31 23 10 31
 L11n458110 = [9 2 3 4 15 20 17 11 25 5 26 22 8;2 19 23 14 25 16 11 21 13 14 6 7 9;10 3 4 5 16 21 18 12 26 6 23 19 1;1 20 24 15 24 17 10 22 12 13 7 8 18];
 L11n459111 = [13 6 18 19 2 15 7 23 9 10 11 4;6 17 15 2 21 22 23 9 17 13 4 5;14 7 19 20 3 16 8 24 10 11 12 1;5 18 14 1 20 21 22 8 24 16 3 12];
 
-pd = figure8;
+pd = L11n455101;
 
 arcs = arc(pd);
 
